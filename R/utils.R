@@ -29,10 +29,12 @@ is_genius_resource <- function(x) {
 }
 
 # simple GET wrapper
-genius_get <- function(url, access_token) {
-  GET(url = url, add_headers(
-    Authorization = paste0("Bearer ", access_token)
-    ))
+genius_get <- function(url, access_token, query) {
+  if (missing(query)) {
+    GET(paste0(url, "?access_token=", access_token))
+  } else {
+    GET(paste0(url, "?", query, "&access_token=", access_token))
+  }
 }
 
 # named vector of bad strings and replacements
