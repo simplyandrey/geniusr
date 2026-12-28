@@ -6,19 +6,20 @@ get_lyrics <- function(session) {
 
   # get meta data
   song <-  session %>%
-    html_nodes(xpath = '//span[contains(@class, "SongHeaderdesktop__")]') %>%
+    html_nodes(xpath = '//span[contains(@class, "SongHeader-desktop__HiddenMask")]') %>%
     html_text(trim = TRUE)
 
   artist <-  session %>%
-    html_nodes(xpath = '//a[contains(@class, "SongHeaderdesktop__Artist")]') %>%
+    html_nodes(xpath = '//span[contains(@class, "PortalTooltip__Container")]') %>%
     html_text(trim = TRUE)
+  artist <- artist[1]
 
   # ensure line breaks are preserved correctly
   xml_find_all(lyrics, ".//br") %>% xml_add_sibling("p", "\n")
   xml_find_all(lyrics, ".//br") %>% xml_remove()
 
   # get plain text lyrics
-  lyrics <- html_text(lyrics, trim = TRUE)
+  lyrics <- html_text(lyrics)
 
   # split on line break
   lyrics <- unlist(strsplit(lyrics, split = "\n"))
