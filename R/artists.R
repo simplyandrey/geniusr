@@ -159,14 +159,9 @@ get_artist_songs <- function(artist_id,
 
   check_internet()
 
-  sort_results <- match.arg(sort)
+  path <- sprintf("api.genius.com/artists/%s/songs", artist_id)
 
-  # sort results alpha or by pop
-  if (sort_results == "title") {
-    path <- sprintf("api.genius.com/artists/%s/songs?sort=title", artist_id)
-  } else if (sort_results == "popularity") {
-    path <- sprintf("api.genius.com/artists/%s/songs?sort=popularity", artist_id)
-  }
+  sort_results <- match.arg(sort)
 
   songs <- list()
 
@@ -176,10 +171,9 @@ get_artist_songs <- function(artist_id,
   # request available pages of artist songs
   while (i > 0) {
 
-    req <- GET(
-      url = paste0(path, '&page=', i),
-      add_headers(Authorization = paste0("Bearer ", access_token))
-      )
+    query <- paste0("sort=", sort_results, '&page=', i)
+
+    req <- genius_get(url = path, access_token, query)
 
     stop_for_status(req)
 
